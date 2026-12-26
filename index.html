@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8">
+<html lang="pt-BR"><head><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Missal S. Pio V"><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Missal de São Pio V (1962)</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 120%22%3E%3Cg fill=%22none%22 stroke=%22%237a1c24%22 stroke-linecap=%22butt%22%3E%3Cpath d=%22M22 34 L78 92 M78 34 L22 92%22 stroke-width=%229%22/%3E%3Cpath d=%22M50 8 L50 100%22 stroke-width=%2210%22/%3E%3Cpath d=%22M50 10 C 84 2 86 48 52 50 L48 50%22 stroke-width=%229%22/%3E%3C/g%3E%3Ctext x=%224%22 y=%22114%22 font-family=%22Times New Roman, serif%22 font-size=%2226%22 fill=%22%237a1c24%22%3EA%3C/text%3E%3Ctext x=%2274%22 y=%22114%22 font-family=%22Times New Roman, serif%22 font-size=%2226%22 fill=%22%237a1c24%22%3E%26%23937;%3C/text%3E%3C/svg%3E">
@@ -239,4 +239,21 @@ $('vs0').onclick=function(){vesp=false;mostra(atual)};$('vs1').onclick=function(
 $('mdv').onclick=function(){$('sMD').open=true;var hd=document.querySelector('header');window.scrollTo(0,$('sMD').getBoundingClientRect().top+window.pageYOffset-(hd?hd.offsetHeight:0)-8)};
 calS=calMes({topo:'md',rot:'festas principais',cur:function(){return atual},ir:vai,nome:function(q){var d=reg(q);return d?nomePt(d[0]):'fora do período'},festa:festa});
 mostra(atual);window.__v={vai:vai,vs:function(v){vesp=v;mostra(atual)},tem:temVesp};
-})();</script></body></html>
+})();</script><script>
+(function(){
+  if(!('serviceWorker' in navigator)||!/^http/.test(location.protocol))return;
+  var novo=!navigator.serviceWorker.controller,b=null;
+  function diz(t,ms){if(!b){b=document.createElement('div');b.setAttribute('role','status');b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;max-width:30rem;margin:0 auto;padding:10px 14px;border-radius:8px;background:#2b1d0e;color:#fffdf6;font:15px/1.4 Georgia,serif;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.4)';document.body.appendChild(b)}
+    b.textContent=t;if(ms)setTimeout(function(){if(b){b.remove();b=null}},ms)}
+  window.addEventListener('load',function(){
+    if(novo)diz('Guardando no aparelho para abrir sem internet (cerca de 20 MB). Deixe a página aberta.');
+    if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
+    navigator.serviceWorker.register('sw.js').then(function(r){
+      var w=r.installing;if(novo&&w)w.addEventListener('statechange',function(){
+        if(w.state=='activated')diz('Pronto: já abre sem internet.',6000);
+        if(w.state=='redundant')diz('Não deu para guardar agora. Abra de novo com internet.',8000)});
+      else if(novo)diz('Pronto: já abre sem internet.',6000)
+    }).catch(function(){if(novo)diz('Não deu para guardar agora. Abra de novo com internet.',8000)})})
+})();
+</script>
+</body></html>

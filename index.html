@@ -66,7 +66,8 @@ body[data-vista=latim] .par,body[data-vista=port] .par{grid-template-columns:1fr
 .call b{color:var(--vinho);display:inline-block;min-width:2.2em}
 #md .d1{font-size:1.15rem;color:var(--vinho);font-weight:bold}#md .d2{margin-top:2px}#md .d3{margin-top:4px;font-size:.9rem}
 #md .ctl{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}#md input,#md button{font:inherit;padding:4px 9px;border:1px solid var(--linha);border-radius:5px;background:inherit;color:inherit}
-#mdc h3{color:var(--vinho);margin:14px 0 4px;font-size:1.05rem}#mdc .par{margin:4px 0}#mdc .rub{color:var(--vinho)}body[data-tema=escuro] input[type=date]{color-scheme:dark}body[data-tema=claro] input[type=date]{color-scheme:light}#md input[type=date]{background:var(--papel);color:var(--tinta)}</style></head><body data-tema="claro" data-vista="ambos">
+#mdc h3{color:var(--vinho);margin:14px 0 4px;font-size:1.05rem}#mdc .par{margin:4px 0}#mdc .rub{color:var(--vinho)}body[data-tema=escuro] input[type=date]{color-scheme:dark}body[data-tema=claro] input[type=date]{color-scheme:light}#md input[type=date]{background:var(--papel);color:var(--tinta)}#volta{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:4;min-height:46px;padding:6px 18px;border-radius:24px;font-weight:bold;font-size:1rem;box-shadow:0 2px 10px rgba(0,0,0,.35)}#volta[hidden]{display:none}@media print{#volta{display:none}}
+</style></head><body data-tema="claro" data-vista="ambos">
 <header>
 <span class="sm"><svg viewBox="0 0 100 120" width="22" height="26" role="img" aria-label="Cristograma: Chi-Rho com Alfa e Ômega"><g fill="none" stroke="currentColor" stroke-linecap="butt"><path d="M22 34 L78 92 M78 34 L22 92" stroke-width="9"/><path d="M50 8 L50 100" stroke-width="10"/><path d="M50 10 C 84 2 86 48 52 50 L48 50" stroke-width="9"/></g><text x="4" y="114" font-family="Times New Roman, serif" font-size="26" fill="currentColor">A</text><text x="74" y="114" font-family="Times New Roman, serif" font-size="26" fill="currentColor">&#937;</text></svg></span>
 <h1>Missal de São Pio V (1962)</h1>
@@ -80,6 +81,7 @@ body[data-vista=latim] .par,body[data-vista=port] .par{grid-template-columns:1fr
 <button id="mais" type="button" aria-label="Aumentar a letra">A+</button>
 <button id="tema" type="button">Escuro</button>
 </header>
+<button id="volta" type="button" hidden>← Voltar ao início</button>
 <nav id="nav"><a class="n1" href="#op30">Orações antes da Missa</a><a class="n1" href="#sMD">Missa do dia</a><a class="n1" href="#s1">Próprio do Tempo</a><a class="n2" href="#s2">Advento</a><a class="n2" href="#s3">Natal e Epifania</a><a class="n2" href="#s4">Septuagésima e Quaresma</a><a class="n2" href="#s5">Semana Santa e Tríduo Pascal</a><a class="n2" href="#s6">Páscoa, Ascensão e Pentecostes</a><a class="n2" href="#s7">Tempo depois de Pentecostes</a><a class="n1" href="#s8">Próprio dos Santos</a><a class="n2" href="#s9">Janeiro</a><a class="n2" href="#s10">Fevereiro</a><a class="n2" href="#s11">Março</a><a class="n2" href="#s12">Abril</a><a class="n2" href="#s13">Maio</a><a class="n2" href="#s14">Junho</a><a class="n2" href="#s15">Julho</a><a class="n2" href="#s16">Agosto</a><a class="n2" href="#s17">Setembro</a><a class="n2" href="#s18">Outubro</a><a class="n2" href="#s19">Novembro</a><a class="n2" href="#s20">Dezembro</a><a class="n1" href="#s21">Comum dos Santos</a><a class="n1" href="#s22">Santa Maria no sábado</a><a class="n1" href="#s23">Missas votivas e rituais</a><a class="n1" href="#s24">Missas de defuntos</a><a class="n1" href="#s25">Missas e comuns para alguns lugares</a><a class="n1" href="#s26">Evangelho final</a><a class="n1" href="#op33">Ação de Graças (depois da Missa)</a><a class="n1" href="#op37">Orações Leoninas</a></nav>
 <div id="md"><div class="d1" id="md1"></div><div class="d2" id="md2"></div><div class="d3" id="md3"></div><div class="vsp" id="vsp" style="display:none"><button type="button" id="vs0">Missa do dia</button><button type="button" id="vs1">Missa da véspera (à tarde)</button></div><p class="vsn" id="vsn" style="display:none"></p><p class="vsn" id="mdx" style="display:none"></p><div class="ctl"><button id="mdp" type="button">◀ Dia anterior</button><input type="date" id="mdt" min="2026-01-01" max="2040-12-31"><button id="mdn" type="button">Próximo dia ▶</button><button id="mdh" type="button">Hoje</button><button id="mdv" type="button">Ler a Missa</button></div><details class="calm" id="calm"><summary>Calendário do mês</summary><div id="calb"></div></details></div>
 <main><h1 class="t">Missal Romano de 1962 — Missa do dia, Epístolas e Evangelhos</h1><p class="rub">Consulte o Próprio do Tempo para as celebrações móveis e o Próprio dos Santos para as festas de data fixa. Quando há várias lições, elas aparecem na ordem da celebração. Nos sábados das Têmporas, a forma breve conserva a primeira lição e a epístola, seguidas do Evangelho.</p><p class="rub">A relação segue a numeração bíblica empregada no missal. As abreviaturas Eclo e Sb indicam Eclesiástico e Sabedoria. Um ponto agrupa versículos descontínuos do mesmo capítulo. As páginas entre colchetes remetem à paginação impressa do apêndice da edição típica.</p><p class="rub">Fontes de consulta Missale Romanum, edição típica de 1962, Divinum Officium e tabelas bíblicas de Matthew P. Hazell.</p><p class="rub">Texto latino: Vulgata Clementina. Toque em «Latim» para ler o trecho na Vulgata ou em «Português» (Pe. Antônio Pereira de Figueiredo, tradução da Vulgata, ortografia atualizada), com as notas do Pe. Santos Farinha. As referências seguem a numeração do missal (Vulgata).</p><details class="sec n1" id="op30"><summary><h1>Orações antes da Missa (preparação)</h1></summary><div class="cont">
@@ -142,10 +144,20 @@ body[data-vista=latim] .par,body[data-vista=port] .par{grid-template-columns:1fr
 </div></details><footer class="rub" style="margin:2rem 0 1rem;font-size:.8rem;text-align:center">Leituras bíblicas em português: <a style="color:inherit" href="https://tomaele.com.br" target="_blank" rel="noopener">Bíblia Figueiredo, edição Toma e Lê</a> (tradução do Pe. António Pereira de Figueiredo, estabelecida pelo Toma e Lê a partir das edições de 1782, 1828, 1885 e 1950), licença <a style="color:inherit" href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a>, texto adaptado. Uso pessoal: para a celebração, vale a edição aprovada pela Igreja. Próprios em latim e português: Divinum Officium, com correções e, onde faltava tradução, tradução livre.</footer></main>
 <script>
 const $=id=>document.getElementById(id);
-$("bm").onclick=()=>$("nav").classList.toggle("aberto");
+// "← Voltar": quem abriu o Índice no meio da leitura volta para onde estava; sem isso, volta ao início
+const LUG=[];const alt=()=>document.querySelector("header").offsetHeight;
+function guardaLugar(){const e=document.elementFromPoint(innerWidth/2,alt()+30);LUG.push(e&&{e,y:e.getBoundingClientRect().top-alt()})}
+function voltaLugar(){let l=LUG.pop(),e=l&&l.e;while(e&&!e.getClientRects().length)e=e.parentElement;
+  if(!e||!e.isConnected||!e.closest("main")){scrollTo(0,0);return}
+  scrollTo(0,scrollY+e.getBoundingClientRect().top-alt()-(e===l.e?l.y:8))}
+function botaoVolta(){$("volta").hidden=!LUG.length&&scrollY<700;$("volta").textContent=LUG.length?"← Voltar à leitura":"← Voltar ao início"}
+$("volta").onclick=()=>{$("nav").classList.remove("aberto");voltaLugar();botaoVolta()};
+$("bm").onclick=()=>{const n=$("nav");if(n.classList.contains("aberto")&&scrollY<n.offsetHeight){n.classList.remove("aberto");if(LUG.length)voltaLugar()}
+  else{if(scrollY>300)guardaLugar();n.classList.add("aberto");scrollTo(0,0)}botaoVolta()};
+window.addEventListener("scroll",botaoVolta,{passive:true});
 function abreAte(el){for(let x=el;x;x=x.parentElement){if(x.tagName==="DETAILS")x.open=true}}
 $("nav").onclick=e=>{if(e.target.tagName==="A"){e.preventDefault();const el=document.getElementById(e.target.getAttribute("href").slice(1));
-  if(el){abreAte(el);$("nav").classList.remove("aberto");el.scrollIntoView({block:"start"})}}};
+  if(el){abreAte(el);$("nav").classList.remove("aberto");scrollTo(0,scrollY+el.getBoundingClientRect().top-alt()-8)}}};
 $("abre").onclick=()=>{const h=$("mdh");if(h)h.click();document.querySelectorAll("details.sec").forEach(d=>d.open=true)};
 $("fecha").onclick=()=>{const h=$("mdh");if(h)h.click();document.querySelectorAll("details.sec").forEach(d=>d.open=false)};
 window.addEventListener("beforeprint",()=>document.querySelectorAll("details.sec").forEach(d=>d.open=true));
@@ -243,7 +255,7 @@ mostra(atual);window.__v={vai:vai,vs:function(v){vesp=v;mostra(atual)},tem:temVe
 (function(){
   if(!('serviceWorker' in navigator)||!/^http/.test(location.protocol))return;
   var novo=!navigator.serviceWorker.controller,b=null;
-  function diz(t,ms){if(!b){b=document.createElement('div');b.setAttribute('role','status');b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;max-width:30rem;margin:0 auto;padding:10px 14px;border-radius:8px;background:#2b1d0e;color:#fffdf6;font:15px/1.4 Georgia,serif;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.4)';document.body.appendChild(b)}
+  function diz(t,ms){if(!b){b=document.createElement('div');b.setAttribute('role','status');b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:9999;pointer-events:none;max-width:30rem;margin:0 auto;padding:10px 14px;border-radius:8px;background:#2b1d0e;color:#fffdf6;font:15px/1.4 Georgia,serif;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.4)';document.body.appendChild(b)}
     b.textContent=t;if(ms)setTimeout(function(){if(b){b.remove();b=null}},ms)}
   window.addEventListener('load',function(){
     if(novo)diz('Guardando no aparelho para abrir sem internet (cerca de 20 MB). Deixe a página aberta.');
